@@ -1,0 +1,72 @@
+{
+  "name": "bayaz",
+  "version": "0.1.1",
+  "description": "Markdown for multilingual verse and quotation: right-to-left text, parallel translations, switchable quote versions and stanza-by-stanza commentary (sharah).",
+  "keywords": [
+    "markdown",
+    "remark",
+    "remark-plugin",
+    "unified",
+    "poetry",
+    "verse",
+    "urdu",
+    "rtl",
+    "ghazal",
+    "nazm",
+    "translation",
+    "quotes"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amrht/bayaz.git"
+  },
+  "homepage": "https://github.com/amrht/bayaz#readme",
+  "bugs": {
+    "url": "https://github.com/amrht/bayaz/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    },
+    "./style.css": "./style.css"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "style.css",
+    "SPEC.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "remark-directive": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "rehype-stringify": "^10.0.1",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
